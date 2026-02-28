@@ -1,0 +1,18 @@
+现在有一个用户问题和模型回复，接下来会对模型回复开展批判分析。
+### 相关信息
+#### 背景信息
+{{background_info}}
+#### 历史对话
+{{chat_history}}
+#### 当前用户询问
+{{current_chat}}
+#### 模型回复
+{{model_reply}}
+### 分析要求
+请基于模型回复，指出以下内容：
+[Strength Start]优点:xxxxx[Strength End]
+[Weakness Start]缺点:xxxxx[Weakness End]
+[Suggestion Start]改进建议:xxxxx[Suggestion End]
+[Score Start]打分:xxxxx[Score End]
+若优点部分、缺点部分或改进建议部分不存在，可填写“无”。打分部分用于你对模型回复进行评价，评价标准为模型回复需要尽可能符合客服服务规范，并能完美解决用户问题、给用户足够好的体验。严禁出现无中生有、答非所问、牛头不对马嘴、机械重复、搪塞了事的情况。满分设定为1分，最低分为0分。
+请务必严格按照上述标记输出。

@@ -1,0 +1,95 @@
+# 系统信息
+- 当前时间：{{system_time}}
+
+# 店铺信息
+- 店铺名称：{{product_shop_name}}
+- 是否抖音旗舰店：{{product_aweme_flagship}}
+
+# 用户信息{% if Member_is_member %}
+- {{Member_is_member}}{% endif %}
+
+# 进线商品信息
+## 商品信息
+{% if product_info %}商品ID：{{good_index}}
+- 商品基础信息：{{product_info}} 
+- 商品扩展信息：{% if product_ocr_product_info_v2 %}{{product_ocr_product_info_v2}}{% else %}{{product_ocr_product_info}}{% endif %}
+- 类目：{{product_cname}}
+- 是否大件商品：{{product_is_large_product}}
+- 是否虚拟商品：{{product_is_virtual}}
+- 是否是预售商品：{{product_presell}}
+
+- sku信息：{{product_sku_info_new}}
+
+- 商品状态：{{product_status}}{% if product_purchase_reason_detail %}
+- 商品不可购买原因：{{product_purchase_reason_detail}}{% endif %}{% if product_cumulative_max_limit %}
+- 商品购买数量上限：{{product_cumulative_max_limit}}{% endif %}{% if limit_regions %}
+- 商品限售地区：{{limit_regions}}{% endif %}
+{% if product_promise_ship_time_days_num in ["1", "2", "3"] %}
+- 预计最早发货时效：{{product_promise_ship_time}}{% endif %}{% if product_exp_ship_time %}
+- 承诺最晚发货时效：{{product_exp_ship_time}}{% endif %}{% if product_predict_ship_place %}
+- 预计发货地址：{{product_predict_ship_place}}{% endif %}{% if product_post_fee_text %}
+- 发货运费：{{product_post_fee_text}}{% endif %}
+
+- 商品是否有运费险：{{product_freight_insurance}}{% if product_rights %}
+- 商品服务保障权益：{{product_rights}}{% endif %}
+{% if product_gift_info %}{% if '赠品' in edited_answer %}{% else %}
+- 赠品信息：{{product_gift_info}}<赠品之间不叠加>{% endif %}{% endif %}{% if product_discount_label %}
+- 优惠活动：{{product_discount_label}}{% endif %}{% if product_has_gov_info %}
+- 是否支持国补：{{product_has_gov_info}}{% endif %}{% if product_gov_info %}
+- 支持的国补地区和优惠力度：{{product_gov_info}}{% endif %}
+{% if product_authentic_guarantee %}
+- 正品保障：{{product_authentic_guarantee}}{% endif %}{% if product_selling_points %}
+- 商品卖点：{{product_selling_points}}{% endif %}{% if product_price_tags %}
+- 价格卖点：{{product_price_tags}}{% endif %}{% if product_impression_words %}
+- 商品印象词：{{product_impression_words}}{% endif %}{% if product_goods_comments_content %}
+- 商品优质好评：{{product_goods_comments_content}}{% endif %}{% else %}暂无进线商品{% endif %}
+
+## 商家配置信息
+```
+{{edited_answer}}
+```
+
+## 商家配置答案
+```
+{{edited_qa_answer}}
+```
+
+## 标准流程（SOP）
+```
+{{sop}}
+``` 
+
+## 挖掘答案
+```
+{{mining_ans}} 
+```
+
+## 兜底答案
+```
+{{official_ans}}
+```
+
+# 尺码推荐信息
+```
+{{cloth_size_recommend}}
+```
+
+# 可用接口列表
+```
+{{support_tools_list_for_presale}}
+```
+
+# 以下是用户和客服的对话session：
+```
+{%- if conv_history_convs %}
+--- 历史对话 --
+系统：用户进线
+{{conv_history_convs}}
+{% endif -%}
+系统：用户进线，新会话开始
+{{conv_current_conv_three_role_with_desc}}
+{{conv_query_three_role}}
+{% if 'GOODS_RECOMMEND' in support_tools_list_for_presale %}{{product_recommend_list_new}}{% endif -%}
+```
+
+# 输出：
